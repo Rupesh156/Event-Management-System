@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="nav-title">User Dashboard</span>
+        <span>
+            Welcome, <strong id="navUser"></strong>
+            <button class="btn btn-small" onclick="logout()">Logout</button>
+        </span>
+    </nav>
+
+    <div class="container">
+        <!-- User tabs matching flowchart: Vendor | Cart | Guest List | Order Status -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="showUserSection('vendorSection', this)">Vendor</button>
+            <button class="tab-btn" onclick="showUserSection('cartSection', this)">Cart</button>
+            <button class="tab-btn" onclick="showUserSection('guestListSection', this)">Guest List</button>
+            <button class="tab-btn" onclick="showUserSection('orderStatusSection', this)">Order Status</button>
+        </div>
+        <div id="vendorSection" class="section">
+            <h3>Vendor Items</h3>
+            <div id="vendorItemsBrowse"></div>
+        </div>
+        <div id="cartSection" class="section" style="display:none;">
+            <h3>Cart</h3>
+            <div id="cartItems"></div>
+            <div id="cartSummary" style="display:none;">
+                <h4>Payment</h4>
+                <p>Total Amount: <strong id="totalAmount">0</strong></p>
+                <button class="btn" onclick="processPayment()">Pay Now</button>
+                <button class="btn btn-secondary" onclick="cancelCart()">Cancel</button>
+            </div>
+            <p id="cartMsg" class="success-msg" style="display:none;"></p>
+        </div>
+        <div id="guestListSection" class="section" style="display:none;">
+            <h3>Guest List</h3>
+
+            <!-- Add guest form -->
+            <div class="form-box">
+                <h4>Add Guest</h4>
+                <div class="form-group">
+                    <label for="guestName">Guest Name:</label>
+                    <input type="text" id="guestName" required>
+                </div>
+                <div class="form-group">
+                    <label for="guestEmail">Email:</label>
+                    <input type="email" id="guestEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>VIP:</label>
+                    <label><input type="checkbox" id="guestVip"> Yes</label>
+                </div>
+                <button class="btn" onclick="addGuest()">Add Guest</button>
+            </div>
+
+            <div id="guestListTable"></div>
+        </div>
+        <div id="orderStatusSection" class="section" style="display:none;">
+            <h3>Order Status</h3>
+            <div id="orderStatusList"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/access-control.js"></script>
+    <script src="js/user.js"></script>
+</body>
+</html>

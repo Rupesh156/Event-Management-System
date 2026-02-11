@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="success-page">
+
+    <div class="success-container">
+        <h1 class="success-title">THANK YOU</h1>
+
+        <div class="success-details" id="orderDetails">
+            <!-- Order details will be loaded here -->
+        </div>
+
+        <button class="btn-continue" onclick="continueShopping()">Continue Shopping</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/vendors.js"></script>
+    <script src="js/checkout.js"></script>
+    <script>
+        // Protect page - require login
+        requireLogin();
+
+        // Get current order
+        const order = getCurrentOrder();
+
+        if (!order) {
+            alert('No order found!');
+            window.location.href = 'dashboard.html';
+        } else {
+            // Display order details
+            const orderDetailsEl = document.getElementById('orderDetails');
+            orderDetailsEl.innerHTML = `
+        <p><strong>Order ID:</strong> #${order.orderId}</p>
+        <p><strong>Total Amount:</strong> ${order.totalAmount}/-</p>
+        <p><strong>Name:</strong> ${order.customerName}</p>
+        <p><strong>Email:</strong> ${order.email}</p>
+        <p><strong>Phone:</strong> ${order.phone}</p>
+        <p><strong>Address:</strong> ${order.address}, ${order.city}, ${order.state} - ${order.pincode}</p>
+        <p><strong>Payment Method:</strong> ${order.paymentMethod}</p>
+        <p><strong>Order Status:</strong> ${order.status}</p>
+      `;
+        }
+
+        function continueShopping() {
+            // Clear current order from session
+            sessionStorage.removeItem('currentOrder');
+            // Redirect to dashboard
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+
+</html>

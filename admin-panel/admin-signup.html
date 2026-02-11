@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Signup - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Event Management System</h1>
+        </div>
+
+        <div class="signup-form">
+            <div class="form-row">
+                <label class="form-label">Name</label>
+                <input type="text" id="name" class="form-input" placeholder="Vendor">
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Email</label>
+                <input type="email" id="email" class="form-input" placeholder="Vendor">
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-input" placeholder="Vendor">
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Category</label>
+                <select id="category" class="form-input form-select">
+                    <option value="">Drop Down</option>
+                    <option value="Catering">Catering</option>
+                    <option value="Florist">Florist</option>
+                    <option value="Decoration">Decoration</option>
+                    <option value="Lighting">Lighting</option>
+                </select>
+                <div class="category-info">
+                    <p>* Catering</p>
+                    <p>* Florist</p>
+                    <p>* Decoration</p>
+                    <p>* Lighting</p>
+                    <p>*</p>
+                </div>
+            </div>
+
+            <div class="button-group center">
+                <button class="btn btn-primary" onclick="handleSignup()">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

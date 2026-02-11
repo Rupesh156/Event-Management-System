@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Login - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- Top Buttons -->
+        <div class="top-buttons">
+            <button class="btn-chart">CHART</button>
+            <button class="btn-back" onclick="window.history.back()">BACK</button>
+        </div>
+
+        <!-- Login Form -->
+        <div class="login-box">
+            <h1 class="system-title">Event Management System</h1>
+
+            <form id="vendorLoginForm">
+                <div class="form-group">
+                    <label for="userId">User Id</label>
+                    <input type="text" id="userId" name="userId" value="Vendor" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" value="Vendor" placeholder="Enter password"
+                        required>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-cancel" onclick="clearForm()">Cancel</button>
+                    <button type="submit" class="btn-login">Login</button>
+                </div>
+            </form>
+
+            <p id="errorMessage" class="error-message"></p>
+        </div>
+    </div>
+
+    <script src="js/session.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

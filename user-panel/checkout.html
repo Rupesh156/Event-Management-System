@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="checkout-page">
+
+    <!-- Checkout Summary -->
+    <div class="checkout-summary">
+        <h2>Item</h2>
+        <p>Grand Total: <span id="checkoutTotal">200/-</span></p>
+    </div>
+
+    <!-- Details Section Header -->
+    <div class="details-section">Details</div>
+
+    <!-- Checkout Form -->
+    <form id="checkoutForm" class="checkout-form">
+        <div class="form-grid">
+            <!-- Left Column -->
+            <div class="form-group">
+                <label for="customerName">Name</label>
+                <input type="text" id="customerName" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerPhone">Number</label>
+                <input type="tel" id="customerPhone" name="phone" placeholder="10-digit number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail">E-mail</label>
+                <input type="email" id="customerEmail" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" name="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="customerAddress">Address</label>
+                <input type="text" id="customerAddress" name="address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerState">State</label>
+                <input type="text" id="customerState" name="state" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerCity">City</label>
+                <input type="text" id="customerCity" name="city" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerPincode">Pin Code</label>
+                <input type="text" id="customerPincode" name="pincode" placeholder="6-digit code" required>
+            </div>
+        </div>
+
+        <div id="checkoutError" class="error-msg"></div>
+
+        <button type="submit" class="btn-order">Order Now</button>
+    </form>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/vendors.js"></script>
+    <script src="js/checkout.js"></script>
+    <script>
+        // Protect page - require login
+        requireLogin();
+
+        // Check if cart is empty
+        const cart = getCart();
+        if (cart.length === 0) {
+            alert('Your cart is empty!');
+            window.location.href = 'dashboard.html';
+        }
+
+        // Display cart total
+        const total = calculateCartTotal();
+        document.getElementById('checkoutTotal').textContent = total + '/-';
+
+        // Handle form submission
+        document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const errorEl = document.getElementById('checkoutError');
+            errorEl.textContent = '';
+
+            // Collect form data
+            const formData = {
+                name: document.getElementById('customerName').value.trim(),
+                email: document.getElementById('customerEmail').value.trim(),
+                phone: document.getElementById('customerPhone').value.trim(),
+                address: document.getElementById('customerAddress').value.trim(),
+                city: document.getElementById('customerCity').value.trim(),
+                state: document.getElementById('customerState').value.trim(),
+                pincode: document.getElementById('customerPincode').value.trim(),
+                paymentMethod: document.getElementById('paymentMethod').value
+            };
+
+            // Validate form
+            const errors = validateCheckoutForm(formData);
+
+            if (errors.length > 0) {
+                errorEl.textContent = errors.join(', ');
+                return;
+            }
+
+            // Create order
+            const order = createOrder(formData);
+
+            // Clear cart
+            clearCart();
+
+            // Redirect to success page
+            window.location.href = 'success.html';
+        });
+    </script>
+</body>
+
+</html>

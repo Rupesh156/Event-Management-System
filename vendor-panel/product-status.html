@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Status - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="status-container">
+        <!-- Product Status Header -->
+        <div class="status-header">
+            <h1>Product Status</h1>
+        </div>
+
+        <!-- Top Navigation -->
+        <div class="top-nav-status">
+            <button class="btn-home" onclick="window.location.href='vendor-dashboard.html'">Home</button>
+            <button class="btn-logout" onclick="logout()">LogOut</button>
+        </div>
+
+        <!-- Status Table -->
+        <div class="status-table-section">
+            <table class="status-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>E-Mail</th>
+                        <th>Address</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="statusTableBody">
+                    <!-- Orders will be dynamically loaded -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/session.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/status.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check session
+        checkVendorSession();
+
+        // Load orders on page load
+        loadOrdersTable();
+    </script>
+</body>
+
+</html>

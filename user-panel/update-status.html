@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Order Status - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="update-status-page">
+
+    <div class="update-container">
+        <div class="update-title">Update Order Status</div>
+
+        <form id="updateStatusForm">
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" id="statusReceived" name="orderStatus" value="Received">
+                    <label for="statusReceived">Received</label>
+                </div>
+
+                <div class="radio-option">
+                    <input type="radio" id="statusShipping" name="orderStatus" value="Ready for Shipping">
+                    <label for="statusShipping">Ready for Shipping</label>
+                </div>
+
+                <div class="radio-option">
+                    <input type="radio" id="statusDelivery" name="orderStatus" value="Out for Delivery">
+                    <label for="statusDelivery">Out for Delivery</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-update">Update</button>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/vendors.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+        // Protect page - require login
+        requireLogin();
+
+        // Get current order ID from session
+        const orderId = parseInt(sessionStorage.getItem('currentOrderId'));
+
+        if (!orderId) {
+            alert('No order selected!');
+            window.location.href = 'order-status.html';
+        }
+
+        // Load current order and pre-select status
+        const order = getOrderById(orderId);
+        if (order) {
+            // Pre-select current status
+            const statusRadios = document.querySelectorAll('input[name="orderStatus"]');
+            statusRadios.forEach(function (radio) {
+                if (radio.value === order.status) {
+                    radio.checked = true;
+                }
+            });
+        }
+
+        // Handle form submission
+        document.getElementById('updateStatusForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get selected status
+            const selectedStatus = document.querySelector('input[name="orderStatus"]:checked');
+
+            if (!selectedStatus) {
+                alert('Please select a status!');
+                return;
+            }
+
+            // Update order status
+            const success = updateOrderStatus(orderId, selectedStatus.value);
+
+            if (success) {
+                alert('Order status updated successfully!');
+                window.location.href = 'order-status.html';
+            } else {
+                alert('Failed to update order status!');
+            }
+        });
+    </script>
+</body>
+
+</html>

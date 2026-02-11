@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Products - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="products-container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <button class="btn-home" onclick="window.location.href='vendor-list.html'">Home</button>
+            <button class="btn-logout" onclick="logout()">LogOut</button>
+        </div>
+
+        <!-- Vendor Name Header -->
+        <div class="vendor-header">
+            <h2 id="vendorName">Vendor Name</h2>
+        </div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <button class="btn-products">Products</button>
+
+            <div class="product-cards" id="productCards">
+                <!-- Product cards will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/session.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check session
+        checkVendorSession();
+
+        // Load vendor products
+        function loadVendorProducts() {
+            const vendorId = sessionStorage.getItem('selectedVendorId');
+            const vendors = getVendors();
+            const vendor = vendors.find(v => v.id === vendorId);
+
+            if (vendor) {
+                document.getElementById('vendorName').textContent = vendor.name;
+
+                const products = getProductsByVendor(vendorId);
+                const container = document.getElementById('productCards');
+
+                products.forEach((product, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <h3>Product ${index + 1}</h3>
+                        <p class="product-name">${product.name}</p>
+                        <p class="product-price">Price: ₹${product.price}</p>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        loadVendorProducts();
+    </script>
+</body>
+
+</html>

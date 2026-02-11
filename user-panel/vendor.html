@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Products - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="vendor-page">
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <button class="nav-btn" onclick="window.location.href='dashboard.html'">Home</button>
+        <button class="nav-btn" onclick="window.location.href='vendor.html'">View Product</button>
+        <button class="nav-btn" onclick="window.location.href='cart.html'">Request Item</button>
+        <button class="nav-btn" onclick="window.location.href='order-status.html'">Product Status</button>
+        <button class="nav-btn" id="logoutBtn">LogOut</button>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header" id="categoryHeader">Shopping Cart</div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+        <!-- Products will be loaded here dynamically -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/vendors.js"></script>
+    <script>
+        // Protect page - require login
+        requireLogin();
+
+        // Get category from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category') || 'catering';
+
+        // Update header with category name
+        const categoryHeader = document.getElementById('categoryHeader');
+        categoryHeader.textContent = 'Shopping Cart';
+
+        // Load and display products
+        function loadProducts() {
+            const products = getProductsByCategory(category);
+            const productsGrid = document.getElementById('productsGrid');
+
+            if (products.length === 0) {
+                productsGrid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; padding: 40px;">No products available in this category.</p>';
+                return;
+            }
+
+            productsGrid.innerHTML = '';
+
+            products.forEach(function (product) {
+                const isAdded = isInCart(product.id);
+
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+          <div class="product-image">Image</div>
+          <div class="product-name">${product.name}</div>
+          <div class="product-price">${product.price}/-</div>
+          <button 
+            class="btn-request" 
+            data-id="${product.id}"
+            ${isAdded ? 'disabled' : ''}
+          >
+            ${isAdded ? 'Already in Cart' : 'Request Item'}
+          </button>
+        `;
+
+                productsGrid.appendChild(productCard);
+            });
+
+            // Add event listeners to all Request Item buttons
+            const requestButtons = document.querySelectorAll('.btn-request');
+            requestButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const product = products.find(function (p) {
+                        return p.id === productId;
+                    });
+
+                    if (product) {
+                        const success = addToCart(product);
+                        if (success) {
+                            // Reload products to update button states
+                            loadProducts();
+                        }
+                    }
+                });
+            });
+        }
+
+        // Load products on page load
+        loadProducts();
+
+        // Logout button
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            logout();
+        });
+    </script>
+</body>
+
+</html>

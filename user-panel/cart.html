@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="cart-page">
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <button class="nav-btn" onclick="window.location.href='dashboard.html'">Home</button>
+        <button class="nav-btn" onclick="window.location.href='vendor.html'">View Product</button>
+        <button class="nav-btn" onclick="window.location.href='cart.html'">Request Item</button>
+        <button class="nav-btn" onclick="window.location.href='order-status.html'">Product Status</button>
+        <button class="nav-btn" id="logoutBtn">LogOut</button>
+    </div>
+
+    <!-- Cart Header -->
+    <div class="cart-header">Shopping Cart</div>
+
+    <!-- Empty Cart Message -->
+    <div id="emptyCartMsg" class="empty-cart" style="display: none;">
+        Your cart is empty. <a href="dashboard.html">Continue Shopping</a>
+    </div>
+
+    <!-- Cart Table -->
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cartTableBody">
+            <!-- Cart items will be loaded here dynamically -->
+        </tbody>
+    </table>
+
+    <!-- Cart Footer (Grand Total) -->
+    <div class="cart-footer" id="cartFooter">
+        <div class="grand-total">
+            Grand Total: <span id="grandTotalAmount">0/-</span>
+        </div>
+        <button class="btn-delete-all" onclick="deleteAllItems()">Delete All</button>
+    </div>
+
+    <!-- Cart Actions -->
+    <div class="cart-actions" id="cartActions">
+        <button class="btn-checkout" onclick="proceedToCheckout()">Proceed to CheckOut</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/vendors.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Protect page - require login
+        requireLogin();
+
+        // Load cart on page load
+        renderCart();
+
+        // Logout button
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            logout();
+        });
+    </script>
+</body>
+
+</html>

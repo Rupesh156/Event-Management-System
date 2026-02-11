@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Management - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <button class="btn btn-nav" onclick="handleHome()">Home</button>
+            <button class="btn btn-nav" onclick="handleLogout()">LogOut</button>
+        </div>
+
+        <!-- Add Membership Form -->
+        <div id="addMembershipForm" class="form-container" style="display: none;">
+            <h3>Add Membership</h3>
+            <div class="form-row">
+                <label>User/Vendor ID:</label>
+                <input type="text" id="memberId" class="form-input" required>
+            </div>
+            <div class="form-row">
+                <label>Name:</label>
+                <input type="text" id="memberName" class="form-input" required>
+            </div>
+            <div class="form-row">
+                <label>Email:</label>
+                <input type="email" id="memberEmail" class="form-input" required>
+            </div>
+            <div class="form-row">
+                <label>Membership Duration:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="duration" value="6" checked> 6 months
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="duration" value="12"> 1 year
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="duration" value="24"> 2 years
+                    </label>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="addMembership()">Add Membership</button>
+            <button class="btn btn-secondary" onclick="goBack()">Cancel</button>
+        </div>
+
+        <!-- Update Membership Form -->
+        <div id="updateMembershipForm" class="form-container" style="display: none;">
+            <h3>Update Membership</h3>
+            <div class="form-row">
+                <label>Membership Number:</label>
+                <input type="text" id="updateMembershipNumber" class="form-input" required>
+                <button class="btn btn-primary" onclick="searchMembership()">Search</button>
+            </div>
+
+            <div id="membershipDetails" style="display: none;">
+                <div class="form-row">
+                    <label>Name:</label>
+                    <input type="text" id="updateMemberName" class="form-input" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Email:</label>
+                    <input type="email" id="updateMemberEmail" class="form-input" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Current Expiry Date:</label>
+                    <input type="text" id="currentExpiryDate" class="form-input" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Action:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="action" value="extend" checked> Extend Membership (6 months)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="action" value="cancel"> Cancel Membership
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="updateMembership()">Update Membership</button>
+            </div>
+
+            <button class="btn btn-secondary" onclick="goBack()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/membership.js"></script>
+    <script>
+        // Check session on page load
+        checkAdminSession();
+
+        // Check URL parameters to determine which form to show
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+
+        if (type === 'add') {
+            document.getElementById('addMembershipForm').style.display = 'block';
+        } else if (type === 'update') {
+            document.getElementById('updateMembershipForm').style.display = 'block';
+        }
+
+        function handleHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function handleLogout() {
+            clearAdminSession();
+            window.location.href = 'admin-login.html';
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+
+</html>

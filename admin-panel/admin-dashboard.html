@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <button class="btn btn-nav" onclick="handleHome()">Home</button>
+            <button class="btn btn-nav" onclick="handleLogout()">LogOut</button>
+        </div>
+
+        <div class="welcome-section">
+            <div class="welcome-box">
+                <h2>Welcome Admin</h2>
+            </div>
+        </div>
+
+        <div class="dashboard-actions">
+            <button class="btn btn-action" onclick="navigateToMaintainUser()">Maintain User</button>
+            <button class="btn btn-action" onclick="navigateToMaintainVendor()">Maintain Vendor</button>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script>
+        // Check session on page load
+        checkAdminSession();
+
+        function handleHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function handleLogout() {
+            clearAdminSession();
+            window.location.href = 'admin-login.html';
+        }
+
+        function navigateToMaintainUser() {
+            window.location.href = 'maintain-user.html';
+        }
+
+        function navigateToMaintainVendor() {
+            window.location.href = 'maintain-vendor.html';
+        }
+    </script>
+</body>
+
+</html>

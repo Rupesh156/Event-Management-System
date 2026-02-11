@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Item - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="request-item-container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <button class="btn-home" onclick="window.location.href='vendor-dashboard.html'">Home</button>
+            <button class="btn-logout" onclick="logout()">LogOut</button>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-title">
+            <h1>Vendor</h1>
+        </div>
+
+        <!-- Request Item Section -->
+        <div class="request-section">
+            <h2 class="section-title">Request Item</h2>
+
+            <div class="request-items" id="requestItems">
+                <!-- Request items will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/session.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/requests.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check session
+        checkVendorSession();
+
+        // Load requested items
+        loadRequestedItems();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,670 @@
+/* ===================================
+   GLOBAL STYLES
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #c0c0c0;
+    color: #333;
+}
+
+/* ===================================
+   VENDOR LOGIN PAGE
+   =================================== */
+.login-container {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.top-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.btn-chart,
+.btn-back {
+    background-color: #4a7ba7;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.btn-chart:hover,
+.btn-back:hover {
+    background-color: #3a6b97;
+}
+
+.login-box {
+    background-color: #c0c0c0;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 2px solid #888;
+}
+
+.system-title {
+    background-color: #a8c8e8;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 30px;
+    font-size: 18px;
+    border: 1px solid #888;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.form-group label {
+    background-color: #4a7ba7;
+    color: white;
+    padding: 10px 20px;
+    width: 120px;
+    font-size: 14px;
+    border: 1px solid #333;
+}
+
+.form-group input {
+    flex: 1;
+    background-color: #a8c8e8;
+    border: 1px solid #888;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.form-group input[readonly] {
+    background-color: #a8c8e8;
+    color: #333;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.btn-cancel,
+.btn-login {
+    background-color: #888;
+    color: white;
+    border: 2px outset #aaa;
+    padding: 8px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 100px;
+}
+
+.btn-cancel:hover,
+.btn-login:hover {
+    background-color: #777;
+}
+
+.btn-cancel:active,
+.btn-login:active {
+    border-style: inset;
+}
+
+.error-message {
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.form-message {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.form-message.success {
+    color: green;
+}
+
+.form-message.error {
+    color: red;
+}
+
+/* ===================================
+   VENDOR DASHBOARD
+   =================================== */
+.dashboard-container {
+    min-height: 100vh;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.vendor-name {
+    font-size: 18px;
+    margin-bottom: 40px;
+    color: #555;
+}
+
+.dashboard-menu {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-btn {
+    background-color: #4a7ba7;
+    color: white;
+    border: 2px outset #6a9bc7;
+    padding: 15px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.menu-btn:hover {
+    background-color: #3a6b97;
+}
+
+.menu-btn:active {
+    border-style: inset;
+}
+
+.logout-btn {
+    background-color: #d9534f;
+}
+
+.logout-btn:hover {
+    background-color: #c9302c;
+}
+
+/* ===================================
+   VENDOR LIST PAGE
+   =================================== */
+.vendor-list-container {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.btn-home,
+.btn-logout {
+    background-color: white;
+    color: #333;
+    border: 2px outset #ccc;
+    padding: 10px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.btn-home:hover,
+.btn-logout:hover {
+    background-color: #f0f0f0;
+}
+
+.category-header {
+    background-color: #4a7ba7;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 30px;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+.category-label {
+    margin-right: 20px;
+}
+
+.vendor-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.vendor-card {
+    background-color: #4a7ba7;
+    color: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid #3a6b97;
+}
+
+.vendor-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.contact-details {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.vendor-info {
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-shop-item {
+    background-color: white;
+    color: #333;
+    border: none;
+    padding: 8px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.btn-shop-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* ===================================
+   VENDOR PRODUCTS PAGE
+   =================================== */
+.products-container {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.vendor-header {
+    background-color: #4a7ba7;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.products-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.btn-products {
+    background-color: #4a7ba7;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.product-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: #4a7ba7;
+    color: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid #3a6b97;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-name {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.btn-add-cart {
+    background-color: white;
+    color: #333;
+    border: none;
+    padding: 8px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.btn-add-cart:hover {
+    background-color: #f0f0f0;
+}
+
+/* ===================================
+   ADD PRODUCT PAGE
+   =================================== */
+.add-product-container {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    color: #333;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background-color: #4a7ba7;
+    color: white;
+    border: 2px outset #6a9bc7;
+    padding: 10px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.nav-btn:hover {
+    background-color: #3a6b97;
+}
+
+.nav-btn.active {
+    background-color: #2a5b87;
+    border-style: inset;
+}
+
+.product-form-section {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 5px;
+    border: 2px solid #888;
+}
+
+.product-form-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.product-form-section .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.product-form-section .form-group label {
+    background-color: transparent;
+    color: #333;
+    padding: 5px 0;
+    width: 100%;
+    font-size: 14px;
+    border: none;
+    font-weight: bold;
+}
+
+.product-form-section .form-group input {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 3px;
+}
+
+.btn-add-product {
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 3px;
+    width: 100%;
+}
+
+.btn-add-product:hover {
+    background-color: #4cae4c;
+}
+
+.product-table-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 5px;
+    border: 2px solid #888;
+}
+
+.product-table-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-table th {
+    background-color: #4a7ba7;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #888;
+}
+
+.product-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.product-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.product-table tbody tr:hover {
+    background-color: #f0f0f0;
+}
+
+.btn-update,
+.btn-delete {
+    padding: 6px 15px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+    margin-right: 5px;
+}
+
+.btn-update {
+    background-color: #5bc0de;
+    color: white;
+}
+
+.btn-update:hover {
+    background-color: #46b8da;
+}
+
+.btn-delete {
+    background-color: #d9534f;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #c9302c;
+}
+
+/* ===================================
+   REQUEST ITEM PAGE
+   =================================== */
+.request-item-container {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+    font-size: 24px;
+    color: #333;
+}
+
+.request-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-title {
+    background-color: #4a7ba7;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 30px;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+.request-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.request-item {
+    background-color: #4a7ba7;
+    color: white;
+    padding: 40px 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 16px;
+    border: 2px solid #3a6b97;
+}
+
+/* ===================================
+   PRODUCT STATUS PAGE
+   =================================== */
+.status-container {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.status-header {
+    background-color: #4a7ba7;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.top-nav-status {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.status-table-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    border: 2px solid #888;
+    overflow-x: auto;
+}
+
+.status-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.status-table th {
+    background-color: #4a7ba7;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #888;
+    font-size: 14px;
+}
+
+.status-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 13px;
+}
+
+.status-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.status-select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 768px) {
+
+    .vendor-cards,
+    .product-cards {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+    }
+
+    .nav-btn {
+        width: 100%;
+    }
+}

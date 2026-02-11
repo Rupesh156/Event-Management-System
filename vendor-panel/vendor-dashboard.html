@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <h1 class="dashboard-title">Welcome Vendor</h1>
+        <p class="vendor-name" id="vendorName"></p>
+
+        <div class="dashboard-menu">
+            <button class="menu-btn" onclick="window.location.href='add-product.html'">
+                Your Item
+            </button>
+            <button class="menu-btn" onclick="window.location.href='add-product.html'">
+                Add New Item
+            </button>
+            <button class="menu-btn" onclick="window.location.href='product-status.html'">
+                Transaction
+            </button>
+            <button class="menu-btn logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <script src="js/session.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check session on page load
+        checkVendorSession();
+
+        // Display vendor name
+        const vendor = JSON.parse(sessionStorage.getItem('currentVendor'));
+        if (vendor) {
+            document.getElementById('vendorName').textContent = vendor.name;
+        }
+    </script>
+</body>
+
+</html>

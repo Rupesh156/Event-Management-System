@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="nav-title">Vendor Dashboard</span>
+        <span>
+            Welcome, <strong id="navUser"></strong>
+            <button class="btn btn-small" onclick="logout()">Logout</button>
+        </span>
+    </nav>
+
+    <div class="container">
+        <h2>Main Page</h2>
+
+        <!-- Vendor navigation: Your Item | Add New Item | Transactions (matches flowchart) -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="showSection('yourItems', this)">Your Items</button>
+            <button class="tab-btn" onclick="showSection('addNewItem', this)">Add New Item</button>
+            <button class="tab-btn" onclick="showSection('transactions', this)">Transactions</button>
+        </div>
+        <div id="yourItems" class="section">
+            <h3>Your Items</h3>
+            <div id="vendorItemsList"></div>
+            <button class="btn" onclick="showInsertForm()">Insert New Item</button>
+            <div id="insertForm" style="display:none;" class="form-box">
+                <h4>Insert Item</h4>
+                <div class="form-group">
+                    <label for="itemName">Item Name:</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemPrice">Price:</label>
+                    <input type="number" id="itemPrice" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemCategory">Category:</label>
+                    <input type="text" id="itemCategory" required>
+                </div>
+                <div class="form-group">
+                    <label>Available:</label>
+                    <label><input type="checkbox" id="itemAvailable" checked> Yes</label>
+                </div>
+                <button class="btn" onclick="insertItem()">Save Item</button>
+                <button class="btn btn-secondary" onclick="hideInsertForm()">Cancel</button>
+            </div>
+        </div>
+        <div id="addNewItem" class="section" style="display:none;">
+            <h3>Add New Item</h3>
+
+            <div class="sub-tabs">
+                <button class="btn btn-small" onclick="showSubSection('productStatus')">Product Status</button>
+                <button class="btn btn-small" onclick="showSubSection('userRequest')">User Request</button>
+                <button class="btn btn-small" onclick="showSubSection('requestItem')">Request Item</button>
+                <button class="btn btn-small" onclick="showSubSection('viewProduct')">View Product</button>
+            </div>
+            <div id="productStatus" class="sub-section">
+                <h4>Product Status</h4>
+                <div id="productStatusList"></div>
+            </div>
+            <div id="userRequest" class="sub-section" style="display:none;">
+                <h4>User Requests</h4>
+                <div id="userRequestList"></div>
+            </div>
+            <div id="requestItem" class="sub-section" style="display:none;">
+                <h4>Request Item</h4>
+                <div class="form-group">
+                    <label for="requestItemName">Item Name:</label>
+                    <input type="text" id="requestItemName" required>
+                </div>
+                <div class="form-group">
+                    <label for="requestItemQty">Quantity:</label>
+                    <input type="number" id="requestItemQty" min="1" value="1" required>
+                </div>
+                <button class="btn" onclick="submitRequest()">Submit Request</button>
+                <p id="requestMsg" class="success-msg" style="display:none;"></p>
+            </div>
+            <div id="viewProduct" class="sub-section" style="display:none;">
+                <h4>View Product</h4>
+                <div id="viewProductList"></div>
+            </div>
+        </div>
+        <div id="transactions" class="section" style="display:none;">
+            <h3>Transactions</h3>
+            <div id="transactionList"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/access-control.js"></script>
+    <script src="js/vendor.js"></script>
+</body>
+</html>

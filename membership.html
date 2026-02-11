@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Management - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="nav-title">Membership Management</span>
+        <span>
+            Welcome, <strong id="navUser"></strong>
+            <button class="btn btn-small" onclick="logout()">Logout</button>
+        </span>
+    </nav>
+
+    <div class="container">
+        <p><a href="admin.html">&larr; Back to Admin Dashboard</a></p>
+
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="showMembershipSection('addMembership', this)">Add Membership</button>
+            <button class="tab-btn" onclick="showMembershipSection('updateMembership', this)">Update Membership</button>
+        </div>
+
+        <div id="addMembership" class="section">
+            <h3>Add Membership for Vendor</h3>
+            <form id="addMembershipForm">
+                <div class="form-group">
+                    <label for="addVendorName">Vendor Name: <span class="required">*</span></label>
+                    <input type="text" id="addVendorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="addVendorEmail">Vendor Email: <span class="required">*</span></label>
+                    <input type="email" id="addVendorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="addVendorPhone">Phone Number: <span class="required">*</span></label>
+                    <input type="tel" id="addVendorPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Membership Duration: <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="addDuration" value="6" checked required> 6 Months</label>
+                        <label><input type="radio" name="addDuration" value="12"> 1 Year</label>
+                        <label><input type="radio" name="addDuration" value="24"> 2 Years</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Active:</label>
+                    <label><input type="checkbox" id="addActive" checked> Yes</label>
+                </div>
+
+                <button type="submit" class="btn">Add Membership</button>
+            </form>
+            <p id="addMsg" class="success-msg" style="display:none;"></p>
+        </div>
+        <div id="updateMembership" class="section" style="display:none;">
+            <h3>Update Membership for Vendor</h3>
+            <div class="form-box">
+                <div class="form-group">
+                    <label for="searchMembershipNo">Membership Number: <span class="required">*</span></label>
+                    <input type="text" id="searchMembershipNo" placeholder="e.g. MEM-001" required>
+                </div>
+                <button class="btn" onclick="lookupMembership()">Look Up</button>
+                <p id="lookupError" class="error-msg" style="display:none;"></p>
+            </div>
+            <div id="updateFormArea" style="display:none;">
+                <form id="updateMembershipForm">
+                    <div class="form-group">
+                        <label>Membership No:</label>
+                        <input type="text" id="updateMembershipNo" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Vendor Name:</label>
+                        <input type="text" id="updateVendorName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Vendor Email:</label>
+                        <input type="text" id="updateVendorEmail" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number:</label>
+                        <input type="text" id="updateVendorPhone" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Duration:</label>
+                        <input type="text" id="updateCurrentDuration" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Status:</label>
+                        <input type="text" id="updateStatus" readonly>
+                    </div>
+
+                    <hr>
+                    <h4>Action</h4>
+                    <div class="form-group">
+                        <label>Choose Action:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="updateAction" value="extend6" checked> Extend by 6 Months</label>
+                            <label><input type="radio" name="updateAction" value="extend12"> Extend by 1 Year</label>
+                            <label><input type="radio" name="updateAction" value="extend24"> Extend by 2 Years</label>
+                            <label><input type="radio" name="updateAction" value="cancel"> Cancel Membership</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Update Membership</button>
+                </form>
+                <p id="updateMsg" class="success-msg" style="display:none;"></p>
+            </div>
+        </div>
+        <div class="section" style="margin-top: 30px;">
+            <h3>Existing Memberships</h3>
+            <div id="membershipTable"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/access-control.js"></script>
+    <script src="js/membership.js"></script>
+</body>
+</html>

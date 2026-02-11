@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintain Vendor - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <button class="btn btn-nav" onclick="handleHome()">Home</button>
+            <button class="btn btn-nav" onclick="handleLogout()">LogOut</button>
+        </div>
+
+        <div class="maintain-section">
+            <div class="section-left">
+                <button class="btn btn-section">Membership</button>
+                <button class="btn btn-section">Vendor Management</button>
+            </div>
+
+            <div class="section-right">
+                <div class="action-buttons">
+                    <button class="btn btn-action-small" onclick="showAddMembership()">Add</button>
+                    <button class="btn btn-action-small" onclick="showUpdateMembership()">Update</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-action-small" onclick="showAddVendor()">Add</button>
+                    <button class="btn btn-action-small" onclick="showUpdateVendor()">Update</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Vendor Form (Hidden by default) -->
+        <div id="addVendorForm" class="form-container" style="display: none;">
+            <h3>Add Vendor</h3>
+            <div class="form-row">
+                <label>Name:</label>
+                <input type="text" id="vendorName" class="form-input">
+            </div>
+            <div class="form-row">
+                <label>Email:</label>
+                <input type="email" id="vendorEmail" class="form-input">
+            </div>
+            <div class="form-row">
+                <label>Category:</label>
+                <select id="vendorCategory" class="form-input form-select">
+                    <option value="">Select Category</option>
+                    <option value="Catering">Catering</option>
+                    <option value="Florist">Florist</option>
+                    <option value="Decoration">Decoration</option>
+                    <option value="Lighting">Lighting</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="addVendor()">Save Vendor</button>
+            <button class="btn btn-secondary" onclick="hideAllForms()">Cancel</button>
+        </div>
+
+        <!-- Update Vendor Form (Hidden by default) -->
+        <div id="updateVendorForm" class="form-container" style="display: none;">
+            <h3>Update Vendor</h3>
+            <div class="form-row">
+                <label>Vendor ID:</label>
+                <input type="text" id="updateVendorId" class="form-input">
+                <button class="btn btn-primary" onclick="searchVendor()">Search</button>
+            </div>
+            <div id="vendorUpdateFields" style="display: none;">
+                <div class="form-row">
+                    <label>Name:</label>
+                    <input type="text" id="updateVendorName" class="form-input">
+                </div>
+                <div class="form-row">
+                    <label>Email:</label>
+                    <input type="email" id="updateVendorEmail" class="form-input">
+                </div>
+                <div class="form-row">
+                    <label>Category:</label>
+                    <select id="updateVendorCategory" class="form-input form-select">
+                        <option value="">Select Category</option>
+                        <option value="Catering">Catering</option>
+                        <option value="Florist">Florist</option>
+                        <option value="Decoration">Decoration</option>
+                        <option value="Lighting">Lighting</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="updateVendor()">Update Vendor</button>
+            </div>
+            <button class="btn btn-secondary" onclick="hideAllForms()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/vendors.js"></script>
+    <script>
+        // Check session on page load
+        checkAdminSession();
+
+        function handleHome() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function handleLogout() {
+            clearAdminSession();
+            window.location.href = 'admin-login.html';
+        }
+
+        function showAddMembership() {
+            window.location.href = 'membership.html?type=add';
+        }
+
+        function showUpdateMembership() {
+            window.location.href = 'membership.html?type=update';
+        }
+
+        function hideAllForms() {
+            document.getElementById('addVendorForm').style.display = 'none';
+            document.getElementById('updateVendorForm').style.display = 'none';
+            document.getElementById('vendorUpdateFields').style.display = 'none';
+        }
+
+        function showAddVendor() {
+            hideAllForms();
+            document.getElementById('addVendorForm').style.display = 'block';
+        }
+
+        function showUpdateVendor() {
+            hideAllForms();
+            document.getElementById('updateVendorForm').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

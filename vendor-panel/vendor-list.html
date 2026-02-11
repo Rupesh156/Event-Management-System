@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor List - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="vendor-list-container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <button class="btn-home" onclick="window.location.href='vendor-dashboard.html'">Home</button>
+            <button class="btn-logout" onclick="logout()">LogOut</button>
+        </div>
+
+        <!-- Category Header -->
+        <div class="category-header">
+            <span class="category-label">Vendor</span>
+            <span class="category-name">Florist</span>
+        </div>
+
+        <!-- Vendor Cards -->
+        <div class="vendor-cards" id="vendorCards">
+            <!-- Vendor cards will be dynamically generated -->
+        </div>
+    </div>
+
+    <script src="js/session.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check session
+        checkVendorSession();
+
+        // Load vendors
+        function loadVendors() {
+            const vendors = getVendors();
+            const container = document.getElementById('vendorCards');
+
+            vendors.forEach((vendor, index) => {
+                const card = document.createElement('div');
+                card.className = 'vendor-card';
+                card.innerHTML = `
+                    <h3>Vendor ${index + 1}</h3>
+                    <p class="contact-details">Contact Details</p>
+                    <p class="vendor-info">${vendor.contact}</p>
+                    <button class="btn-shop-item" onclick="viewVendorProducts('${vendor.id}')">
+                        Shop Item
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function viewVendorProducts(vendorId) {
+            sessionStorage.setItem('selectedVendorId', vendorId);
+            window.location.href = 'vendor-products.html';
+        }
+
+        loadVendors();
+    </script>
+</body>
+
+</html>

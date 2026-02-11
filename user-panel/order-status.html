@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="order-status-page">
+
+    <!-- Status Header -->
+    <div class="status-header">User Order Status</div>
+
+    <!-- Status Navigation -->
+    <div class="status-nav">
+        <button class="btn-home" onclick="window.location.href='dashboard.html'">Home</button>
+        <button class="btn-logout-status" id="logoutBtn">LogOut</button>
+    </div>
+
+    <!-- Status Grid -->
+    <div class="status-grid" id="statusGrid">
+        <div class="status-field">
+            <div class="status-label">Name</div>
+            <div class="status-value" id="orderName">-</div>
+        </div>
+
+        <div class="status-field">
+            <div class="status-label">E-mail</div>
+            <div class="status-value" id="orderEmail">-</div>
+        </div>
+
+        <div class="status-field">
+            <div class="status-label">Address</div>
+            <div class="status-value" id="orderAddress">-</div>
+        </div>
+
+        <div class="status-field">
+            <div class="status-label">Status</div>
+            <div class="status-value" id="orderStatus">-</div>
+        </div>
+    </div>
+
+    <!-- Update Status Button -->
+    <div style="text-align: center; margin-top: 30px;">
+        <button class="btn-dashboard" onclick="updateStatus()" id="updateStatusBtn">Update Status</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/vendors.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+        // Protect page - require login
+        requireLogin();
+
+        // Load and display order status
+        function loadOrderStatus() {
+            const order = getUserLatestOrder();
+
+            if (!order) {
+                alert('No orders found!');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Store current order ID for update page
+            sessionStorage.setItem('currentOrderId', order.orderId);
+
+            // Display order details
+            document.getElementById('orderName').textContent = order.customerName;
+            document.getElementById('orderEmail').textContent = order.email;
+            document.getElementById('orderAddress').textContent =
+                order.address + ', ' + order.city + ', ' + order.state + ' - ' + order.pincode;
+            document.getElementById('orderStatus').textContent = order.status;
+        }
+
+        // Load order status on page load
+        loadOrderStatus();
+
+        // Update status button
+        function updateStatus() {
+            window.location.href = 'update-status.html';
+        }
+
+        // Logout button
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            logout();
+        });
+    </script>
+</body>
+
+</html>

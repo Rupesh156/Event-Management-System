@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Event Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+  <!-- Header -->
+  <div class="dashboard-header">WELCOME USER</div>
+
+  <div class="dashboard-container">
+    <!-- Main Action Buttons -->
+    <div class="dashboard-actions">
+      <button class="btn-dashboard" onclick="window.location.href='vendor.html'">Vendor</button>
+      <button class="btn-dashboard" onclick="window.location.href='cart.html'">Cart</button>
+      <button class="btn-dashboard" onclick="alert('Guest List feature - UI only')">Guest List</button>
+      <button class="btn-dashboard" onclick="window.location.href='order-status.html'">Order Status</button>
+    </div>
+
+    <!-- Vendor Dropdown Section -->
+    <div class="vendor-dropdown-section">
+      <h3>Select Vendor Category:</h3>
+      <div class="dropdown-container">
+        <div class="dropdown-btn" id="vendorDropdownBtn">
+          <span id="selectedVendor">Select Category</span>
+          <span>▼</span>
+        </div>
+        <div class="dropdown-content" id="vendorDropdownContent">
+          <div class="dropdown-item" data-category="catering">Catering</div>
+          <div class="dropdown-item" data-category="florist">Florist</div>
+          <div class="dropdown-item" data-category="decoration">Decoration</div>
+          <div class="dropdown-item" data-category="lighting">Lighting</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logout Section -->
+    <div class="logout-section">
+      <button class="btn-logout" id="logoutBtn">LogOut</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/session.js"></script>
+  <script>
+    // Protect page - require login
+    requireLogin();
+
+    // Update welcome message with user's name
+    const userName = getName();
+    if (userName) {
+      document.querySelector('.dashboard-header').textContent = 'WELCOME ' + userName.toUpperCase();
+    }
+
+    // Dropdown toggle
+    const dropdownBtn = document.getElementById('vendorDropdownBtn');
+    const dropdownContent = document.getElementById('vendorDropdownContent');
+    const selectedVendorSpan = document.getElementById('selectedVendor');
+
+    dropdownBtn.addEventListener('click', function() {
+      dropdownContent.classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    window.addEventListener('click', function(e) {
+      if (!e.target.matches('.dropdown-btn') && !e.target.closest('.dropdown-btn')) {
+        dropdownContent.classList.remove('show');
+      }
+    });
+
+    // Handle vendor selection
+    const dropdownItems = document.querySelectorAll('.dropdown-item');
+    dropdownItems.forEach(function(item) {
+      item.addEventListener('click', function() {
+        const category = this.getAttribute('data-category');
+        const categoryName = this.textContent;
+        
+        selectedVendorSpan.textContent = categoryName;
+        dropdownContent.classList.remove('show');
+        
+        // Redirect to vendor page with selected category
+        window.location.href = 'vendor.html?category=' + category;
+      });
+    });
+
+    // Logout button
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      logout();
+    });
+  </script>
+</body>
+</html>

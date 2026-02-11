@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="nav-title">Admin Dashboard</span>
+        <span>
+            Welcome, <strong id="navUser"></strong>
+            <button class="btn btn-small" onclick="logout()">Logout</button>
+        </span>
+    </nav>
+
+    <div class="container">
+        <h2>Maintenance Menu (Admin Access Only)</h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Membership Management</h3>
+                <p>Add or update vendor memberships.</p>
+                <a href="membership.html" class="btn">Manage Memberships</a>
+            </div>
+
+            <div class="card">
+                <h3>Add/Update Users &amp; Vendors</h3>
+                <p>Manage user and vendor accounts.</p>
+                <button class="btn" onclick="manageUsers()">Manage Users</button>
+            </div>
+
+            <div class="card">
+                <h3>Users Management</h3>
+                <p>View and manage all registered users.</p>
+                <button class="btn" onclick="viewUsers()">View Users</button>
+            </div>
+
+            <div class="card">
+                <h3>Vendor Management</h3>
+                <p>View and manage all registered vendors.</p>
+                <button class="btn" onclick="viewVendors()">View Vendors</button>
+            </div>
+        </div>
+
+        <div id="adminOutput" style="display:none;">
+            <h3 id="outputTitle"></h3>
+            <div id="outputContent"></div>
+            <button class="btn btn-secondary" onclick="closeOutput()">Close</button>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/access-control.js"></script>
+    <script>
+        checkAccess('admin');
+        var session = getSession();
+        if (session) {
+            document.getElementById('navUser').textContent = session.username;
+        }
+        function manageUsers() {
+            var users = JSON.parse(localStorage.getItem('users')) || [];
+            var html = '<table><tr><th>Username</th><th>Role</th></tr>';
+            for (var i = 0; i < users.length; i++) {
+                html += '<tr><td>' + users[i].username + '</td><td>' + users[i].role + '</td></tr>';
+            }
+            html += '</table>';
+            showOutput('Add/Update Users & Vendors', html);
+        }
+        function viewUsers() {
+            var users = JSON.parse(localStorage.getItem('users')) || [];
+            var userList = users.filter(function(u) { return u.role === 'user'; });
+            var html = '<table><tr><th>Username</th><th>Role</th></tr>';
+            for (var i = 0; i < userList.length; i++) {
+                html += '<tr><td>' + userList[i].username + '</td><td>' + userList[i].role + '</td></tr>';
+            }
+            html += '</table>';
+            if (userList.length === 0) html = '<p>No users found.</p>';
+            showOutput('Users Management', html);
+        }
+        function viewVendors() {
+            var users = JSON.parse(localStorage.getItem('users')) || [];
+            var vendorList = users.filter(function(u) { return u.role === 'vendor'; });
+            var html = '<table><tr><th>Username</th><th>Role</th></tr>';
+            for (var i = 0; i < vendorList.length; i++) {
+                html += '<tr><td>' + vendorList[i].username + '</td><td>' + vendorList[i].role + '</td></tr>';
+            }
+            html += '</table>';
+            if (vendorList.length === 0) html = '<p>No vendors found.</p>';
+            showOutput('Vendor Management', html);
+        }
+        function showOutput(title, content) {
+            document.getElementById('outputTitle').textContent = title;
+            document.getElementById('outputContent').innerHTML = content;
+            document.getElementById('adminOutput').style.display = 'block';
+        }
+        function closeOutput() {
+            document.getElementById('adminOutput').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
